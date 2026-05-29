@@ -1,0 +1,9 @@
+*.log
+__pycache__/
+*.pyc
+.env
+.idea/
+.vscode/
+data/*.json
+data/*.parquet
+*.exe
