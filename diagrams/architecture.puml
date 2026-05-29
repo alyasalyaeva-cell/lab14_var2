@@ -1,0 +1,35 @@
+@startuml
+title ETL Pipeline - Weather Data Analysis
+
+rectangle "Go Collector" as GO #green
+rectangle "JSON" as JSON #yellow
+rectangle "Polars" as POLARS #blue
+rectangle "Parquet" as PARQUET #orange
+rectangle "DuckDB" as DUCKDB #red
+rectangle "Visualization" as VIZ #purple
+
+GO --> JSON : "1. Extract\n(cities weather)"
+JSON --> POLARS : "2. Import & Clean"
+POLARS --> PARQUET : "3. Save"
+PARQUET --> DUCKDB : "4. SQL Analysis"
+PARQUET --> VIZ : "5. Charts"
+
+note right of GO
+  Goroutines: 10 cities
+  Buffered channel (100)
+  Batch write (5 rec / 10s)
+  Graceful shutdown (SIGINT/SIGTERM)
+end note
+
+note right of POLARS
+  Loading JSON → DataFrame
+  Clean: duplicates, nulls, types
+  Aggregation: AVG, MIN, MAX
+end note
+
+note right of DUCKDB
+  SQL query on Parquet
+  Filter + Group + Sort
+  Performance comparison
+end note
+@enduml

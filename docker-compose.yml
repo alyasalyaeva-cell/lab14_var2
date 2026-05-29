@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  collector:
+    build:
+      context: .
+      dockerfile: Dockerfile.go
+    environment:
+      - OWM_API_KEY=${OWM_API_KEY}
+    volumes:
+      - ./data:/app/data
+
+  analysis:
+    build:
+      context: .
+      dockerfile: Dockerfile.python
+    depends_on:
+      collector:
+        condition: service_completed_successfully
+    volumes:
+      - ./data:/app/data
+      - ./docs:/app/docs
